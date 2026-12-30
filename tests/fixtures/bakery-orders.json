@@ -1,0 +1,394 @@
+{
+  "name": "Morning cake orders",
+  "nodes": [
+    {
+      "name": "Every morning",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Cake orders",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {},
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "a1",
+          "name": "Bakery Google"
+        }
+      }
+    },
+    {
+      "name": "Only for today",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.day }}",
+              "value2": "={{ $today }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "One order at a time",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        780,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Write the baker note",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1040,
+        0
+      ],
+      "parameters": {
+        "text": "Write a short, kind note for the baker."
+      }
+    },
+    {
+      "name": "Writing model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        240
+      ],
+      "parameters": {},
+      "credentials": {
+        "openAiApi": {
+          "id": "a2",
+          "name": "Bakery OpenAI"
+        }
+      }
+    },
+    {
+      "name": "Check allergens",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        260,
+        240
+      ],
+      "parameters": {
+        "url": "https://api.allergens.example/v1/check?cake=plum",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "a3",
+          "name": "Allergen service"
+        }
+      }
+    },
+    {
+      "name": "Any nuts?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        520,
+        240
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Warn the kitchen",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.4,
+      "position": [
+        780,
+        240
+      ],
+      "parameters": {
+        "select": "channel"
+      },
+      "credentials": {
+        "slackApi": {
+          "id": "a4",
+          "name": "Bakery Slack"
+        }
+      }
+    },
+    {
+      "name": "Mark as baking",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1040,
+        240
+      ],
+      "parameters": {
+        "operation": "update"
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "a1",
+          "name": "Bakery Google"
+        }
+      }
+    },
+    {
+      "name": "Tell the customer",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        480
+      ],
+      "parameters": {},
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "a5",
+          "name": "orders@sunnybakery.example"
+        }
+      }
+    },
+    {
+      "name": "Ask Sara to look",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        260,
+        480
+      ],
+      "parameters": {},
+      "credentials": {
+        "telegramApi": {
+          "id": "a6",
+          "name": "Bakery Telegram bot"
+        }
+      }
+    },
+    {
+      "name": "Day is ready",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        520,
+        480
+      ],
+      "parameters": {},
+      "credentials": {
+        "smtp": {
+          "id": "a7",
+          "name": "Bakery mail server"
+        }
+      }
+    },
+    {
+      "name": "Old text message",
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        780,
+        480
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        480
+      ],
+      "parameters": {
+        "content": "Ask Sara before changing the time."
+      }
+    }
+  ],
+  "connections": {
+    "Every morning": {
+      "main": [
+        [
+          {
+            "node": "Cake orders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cake orders": {
+      "main": [
+        [
+          {
+            "node": "Only for today",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Only for today": {
+      "main": [
+        [
+          {
+            "node": "One order at a time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One order at a time": {
+      "main": [
+        [
+          {
+            "node": "Day is ready",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Write the baker note",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Writing model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Write the baker note",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write the baker note": {
+      "main": [
+        [
+          {
+            "node": "Check allergens",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check allergens": {
+      "main": [
+        [
+          {
+            "node": "Any nuts?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ask Sara to look",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any nuts?": {
+      "main": [
+        [
+          {
+            "node": "Warn the kitchen",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark as baking",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Warn the kitchen": {
+      "main": [
+        [
+          {
+            "node": "Mark as baking",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark as baking": {
+      "main": [
+        [
+          {
+            "node": "Tell the customer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tell the customer": {
+      "main": [
+        [
+          {
+            "node": "One order at a time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask Sara to look": {
+      "main": [
+        [
+          {
+            "node": "One order at a time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

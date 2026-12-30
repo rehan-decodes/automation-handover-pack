@@ -1,0 +1,30 @@
+{
+  "name": "automation-handover-pack",
+  "version": "1.0.0",
+  "description": "Turn a workflow file for n8n into a handover page your client can read. Runs in the browser. No upload, no AI key.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Rehan Ur Rashid (https://rehanurrashid.com)",
+  "repository": { "type": "git", "url": "git+https://github.com/rehan-decodes/automation-handover-pack.git" },
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "vite build && playwright test",
+    "defaults": "node scripts/make-defaults.mjs",
+    "media": "vite build && node scripts/media.ts"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "fast-check": "5.0.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}

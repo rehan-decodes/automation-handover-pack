@@ -1,0 +1,17 @@
+{
+  "name": "New lead to sheet",
+  "nodes": [
+    { "id": "1", "name": "Contact form", "type": "n8n-nodes-base.formTrigger", "typeVersion": 2.2, "position": [0, 0], "parameters": { "formTitle": "Order a cake" } },
+    { "id": "2", "name": "Save lead", "type": "n8n-nodes-base.googleSheets", "typeVersion": 4.7, "position": [220, 0],
+      "parameters": { "operation": "append" },
+      "credentials": { "googleSheetsOAuth2Api": { "id": "x1", "name": "Bakery Google" } } },
+    { "id": "3", "name": "Tell Sara", "type": "n8n-nodes-base.slack", "typeVersion": 2.4, "position": [440, 0],
+      "parameters": { "resource": "message", "operation": "post" } }
+  ],
+  "connections": {
+    "Contact form": { "main": [[{ "node": "Save lead", "type": "main", "index": 0 }]] },
+    "Save lead": { "main": [[{ "node": "Tell Sara", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" },
+  "active": false
+}

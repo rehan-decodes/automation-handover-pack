@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Automation Handover Pack: a page your client can read</title>
+    <meta name="description" content="Drop in a workflow file from n8n and get the first draft of a handover page: what to do when it stops, which accounts it uses, what it does." />
+    <meta name="robots" content="noindex,follow" />
+    <meta name="theme-color" content="#FAFAF7" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <header class="top">
+      <span class="brand">Automation Handover Pack</span>
+      <a href="https://rehanurrashid.com/open-source/n8n-workflow-documentation/" target="_blank" rel="noopener">What a client needs to know</a>
+    </header>
+    <main>
+      <section class="intro" id="open" aria-labelledby="h-open">
+        <h1 id="h-open">“It stopped. What do I do?”</h1>
+        <p class="lead">Answer that before your client asks. Drop in the workflow file from n8n and you get the first draft of a page they can read. You fill in what only a person knows.</p>
+        <div class="drop" id="drop">
+          <p><b>Drop the workflow file here</b></p>
+          <div class="actions">
+            <label class="main" for="file" id="choose">Choose a file</label>
+            <input class="sr" id="file" type="file" accept=".json,application/json" />
+            <button type="button" class="plain" id="example">Use the example</button>
+          </div>
+          <p class="hint">In n8n, open the workflow menu and choose Export JSON. Older versions say Download.</p>
+          <label for="paste">Or paste it</label>
+          <textarea id="paste" rows="3" spellcheck="false" autocomplete="off" placeholder='{ "name": "...", "nodes": [ ... ] }' aria-describedby="problem"></textarea>
+          <p class="problem" id="problem" role="alert"></p>
+        </div>
+        <p class="hint">The file is read in this tab. It is not sent anywhere, and nothing is saved.</p>
+        <div class="peek" aria-hidden="true">
+          <div class="mini-page">
+            <p class="mini-title">New lead to sheet</p>
+            <p class="mini-head">When something goes wrong</p>
+            <p>Contact: <i></i></p>
+            <p>Last tested: <i></i></p>
+            <p class="mini-head">Accounts and who owns them</p>
+            <p>Bakery Google <span>used by Save lead</span></p>
+            <p>Owner: <i></i></p>
+            <p class="mini-head">What it does</p>
+            <p>Starts when someone submits its form.</p>
+            <p>1. "Save lead" adds a row in Google Sheets.</p>
+            <p>2. "Tell Sara" sends a message with Slack.</p>
+          </div>
+          <p class="hint">The page you get. Dotted lines are for you.</p>
+        </div>
+        <noscript><p class="problem">This page reads the file in your browser and needs JavaScript.</p></noscript>
+      </section>
+
+      <div id="result" hidden>
+        <div class="bar">
+          <p id="found" role="status"></p>
+          <button type="button" class="link" id="again">Open another file</button>
+        </div>
+        <div class="desk">
+          <div class="sheets">
+            <article class="paper" id="page" tabindex="-1" aria-labelledby="title-label">
+              <p class="draft" id="draft"></p>
+              <h1 class="sr" id="title-label">Handover page</h1>
+              <div class="fill title" data-field="title"></div>
+              <section aria-labelledby="h-help">
+                <h2 id="h-help">When something goes wrong</h2>
+                <div class="people">
+                  <div class="fill" data-field="contact"></div>
+                  <div class="fill" data-field="owner"></div>
+                  <div class="fill" data-field="tested"></div>
+                </div>
+                <ol class="help" id="help"></ol>
+                <div class="quiet">
+                  <h3>May stop or go wrong without telling you</h3>
+                  <ul id="notes"></ul>
+                </div>
+              </section>
+              <section aria-labelledby="h-accounts">
+                <h2 id="h-accounts">Accounts and who owns them</h2>
+                <p class="builder">n8n calls these credentials.</p>
+                <div id="accounts"></div>
+              </section>
+              <section aria-labelledby="h-steps">
+                <h2 id="h-steps">What it does</h2>
+                <div id="starts"></div>
+                <ol id="steps"></ol>
+                <p id="loose"></p>
+                <div class="fill" data-field="never"></div>
+              </section>
+            </article>
+            <article class="paper" id="setup-page" aria-labelledby="h-setup">
+              <h2 id="h-setup">Setting it up in another n8n</h2>
+              <ol id="setup"></ol>
+              <p id="setup-end"></p>
+            </article>
+          </div>
+          <aside class="rail" aria-label="Take it away">
+            <section class="card" aria-labelledby="h-take">
+              <h2 id="h-take">Take it away</h2>
+              <label class="tick"><input type="checkbox" id="checked" /><span>I have read every line and it is right. Take the "first draft" note off.</span></label>
+              <label class="tick"><input type="checkbox" id="with-setup" checked /><span>Include the set-up list</span></label>
+              <button type="button" class="main" id="print">Print it</button>
+              <button type="button" class="plain" id="copy">Copy as Markdown</button>
+              <p class="hint" id="copied" role="status"></p>
+              <p class="hint">Nothing is saved here, so print or copy before you close the tab.</p>
+            </section>
+            <section class="card" aria-labelledby="h-clean">
+              <h2 id="h-clean">Before you send the file</h2>
+              <p class="hint" id="promise"></p>
+              <div id="removed"></div>
+              <div id="review"></div>
+              <button type="button" class="plain" id="save-clean">Save the cleaned file</button>
+              <p class="hint" id="cleaned" role="status"></p>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <p>It writes with fixed rules, not AI, so the same file always gives the same page. <span id="made"></span> Not affiliated with n8n.</p>
+      <p>
+        Made by <a href="https://rehanurrashid.com" target="_blank" rel="noopener">Rehan Ur Rashid</a>.
+        <a href="https://github.com/rehan-decodes/automation-handover-pack" target="_blank" rel="noopener">Code on GitHub</a>.
+        <a href="licences.txt" target="_blank">Licences</a>.
+      </p>
+    </footer>
+    <script type="module" src="/src/ui.ts"></script>
+  </body>
+</html>

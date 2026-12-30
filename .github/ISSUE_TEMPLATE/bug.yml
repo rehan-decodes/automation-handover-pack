@@ -1,0 +1,22 @@
+name: Wrong sentence or bug
+description: The page said something that isn't true, or something broke
+body:
+  - type: markdown
+    attributes:
+      value: Please use invented names. Never paste a client's workflow, an account name or a key here, because issues are public.
+  - type: textarea
+    id: steps
+    attributes:
+      label: What the page said, and what is true
+    validations: { required: true }
+  - type: textarea
+    id: step
+    attributes:
+      label: The step, with invented data
+      description: In n8n, select the step, copy it, paste it here and replace every real name and value.
+      render: json
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device, or "command line"
+      placeholder: Firefox on Windows

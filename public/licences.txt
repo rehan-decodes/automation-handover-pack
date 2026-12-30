@@ -1,0 +1,9 @@
+Automation Handover Pack is MIT. It ships the fonts below, and no other package.
+
+========================================================================
+Inter and Bricolage Grotesque
+Licence: SIL Open Font License 1.1, see fonts/Inter-LICENSE.txt and fonts/BricolageGrotesque-LICENSE.txt
+========================================================================
+
+Step names and default choices in src/data/defaults.json are facts read from the published packages of n8n
+by scripts/make-defaults.mjs. No n8n code or help text is included. Not affiliated with n8n.
