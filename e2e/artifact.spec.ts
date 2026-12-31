@@ -48,7 +48,7 @@ test('one file: no other file, no storage, no download, no print, no AI, no link
 test('the build for launch day has the links', () => {
   execFileSync(process.execPath, ['scripts/artifact.ts', '--live', '--out', 'test-results/live.html']);
   const page = readFileSync('test-results/live.html', 'utf8');
-  expect(links(page)).toEqual(['https://rehanurrashid.com/open-source/n8n-workflow-documentation/', 'https://rehanurrashid.com', 'https://github.com/rehan-decodes/automation-handover-pack']);
+  expect(links(page)).toEqual(['https://rehanurrashid.com/n8n-workflow-documentation/', 'https://rehanurrashid.com', 'https://github.com/rehan-decodes/automation-handover-pack']);
   expect(page).not.toContain('added at launch');
 });
 

@@ -66,6 +66,6 @@ No package is shipped to your browser. Step names and defaults are facts read fr
 
 ## License
 
-MIT. Made by [Rehan Ur Rashid](https://rehanurrashid.com). What a client needs to know about a workflow is on [the project page](https://rehanurrashid.com/open-source/n8n-workflow-documentation/), and the way of working behind it is the [Prove and Undo playbook](https://github.com/rehan-decodes/prove-and-undo).
+MIT. Made by [Rehan Ur Rashid](https://rehanurrashid.com). What a client needs to know about a workflow is on [the project page](https://rehanurrashid.com/n8n-workflow-documentation/), and the way of working behind it is the [Prove and Undo playbook](https://github.com/rehan-decodes/prove-and-undo).
 
 Not affiliated with n8n.
