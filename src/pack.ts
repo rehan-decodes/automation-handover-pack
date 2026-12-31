@@ -79,7 +79,7 @@ function setup(picked: Picked, rows: AccountRow[], gaps: Pack['missing']): Pack[
     picked.otherSettings ? 'Compare the other settings with the old workflow.' : '',
   ].filter(Boolean);
   if (settings.length) list.push({ head: 'Fill in the workflow settings', text: `Importing a file leaves them out. ${settings.join(' ')}` });
-  list.push({ head: 'Switch it on', text: 'An imported workflow is off. Run it once by hand, then press Publish (older versions have an Active switch).' });
+  list.push({ head: 'Switch it on', text: 'An imported workflow is off. A run by hand does the real work, so test it with your own address and test data first. Switch the old copy off, then press Publish (older versions have an Active switch).' });
   return list;
 }
 

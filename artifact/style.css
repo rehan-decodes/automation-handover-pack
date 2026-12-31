@@ -1,0 +1,37 @@
+/* What the artifact has and the tool does not: the raw file, the blank page beside it and the three questions. */
+.start { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 1.5rem 2.5rem; align-items: center; }
+.hello { grid-column: 1 / -1; display: grid; gap: 0.9rem; }
+.file { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.8rem; padding: 1.25rem; }
+.file legend { padding: 0; margin-bottom: 0.5rem; }
+.file textarea { font-size: 0.8rem; }
+.picks { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.picks button { min-height: 44px; padding: 0.4rem 1.1rem; border: 1px solid var(--edge); border-radius: 100px; background: transparent; font-weight: 600; font-size: 0.95rem; cursor: pointer; }
+.picks button:hover { border-color: var(--green); }
+.picks button[aria-pressed='true'] { background: var(--tint); border-color: var(--green); color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
+
+.turn { display: grid; gap: 1.25rem; justify-items: center; }
+.blank { width: 100%; max-width: 21rem; background: var(--card); border: 1px solid var(--line); border-radius: 4px; box-shadow: 0 1px 2px rgb(10 15 13 / 6%), 0 18px 40px -24px rgb(10 15 13 / 28%); padding: 1.6rem 1.6rem 2rem; display: grid; gap: 0.75rem; }
+.blank p { font: 700 1.05rem/1.2 'Bricolage Grotesque', system-ui, sans-serif; letter-spacing: -0.01em; }
+.blank p:not(:first-child) { border-top: 2px solid var(--ink); padding-top: 0.8rem; margin-top: 0.5rem; }
+.blank i { height: 0.6rem; border-radius: 4px; background: var(--line); }
+.blank i:nth-of-type(2n) { width: 64%; }
+.turn .main { min-width: min(100%, 15rem); font-size: 1.1rem; min-height: 54px; }
+
+.sunday #questions > * + * { border-top: 1px solid var(--line); padding-top: 0.9rem; margin-top: 0.9rem; }
+.sunday legend { padding: 0; line-height: 1.35; float: left; width: 100%; margin-bottom: 0.35rem; }
+.sunday legend + * { clear: both; }
+.sunday input { border-radius: 50%; }
+.reply:not(:empty) { margin-top: 0.4rem; padding: 0.6rem 0.9rem; border-radius: 12px; background: var(--calm); font-size: 0.95rem; line-height: 1.45; }
+.reply.good:not(:empty) { background: var(--tint); }
+.reply.open:not(:empty) { background: var(--amber-tint); padding-bottom: 0.1rem; }
+.reply .link { color: var(--ink); }
+.tally { font-weight: 600; }
+.tally:empty { display: none; }
+#copied textarea { margin-top: 0.5rem; }
+#copied:empty { display: none; }
+
+@media (max-width: 62rem) {
+  .start { grid-template-columns: minmax(0, 1fr); }
+  .blank { display: none; }
+  .turn .main { width: 100%; }
+}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Read an automation like its owner would</title>
+    <meta name="claude:search" content="A small tool that turns an automation file from n8n into a one-page handover for a client. Two invented bakery workflows are loaded, and the visitor can paste their own. The page shows who to contact, which accounts are used and what each step does, with empty lines for the owner, contact and test date. Three short questions test if the page helps when the automation stops on a Sunday. The page can be copied as text or Markdown. Also called workflow documentation or a runbook." />
+    <meta name="description" content="See a messy workflow file turn into a one-page handover, then fill in the parts only a person knows. Includes an invented example, or paste your own." />
+  </head>
+  <body>
+    <header class="top">
+      <span class="brand">Automation Handover Pack</span>
+      <a href="https://rehanurrashid.com/open-source/n8n-workflow-documentation/" target="_blank" rel="noopener">Use the full tool</a>
+    </header>
+    <main>
+      <section id="open" class="start" aria-labelledby="h-open">
+        <div class="hello">
+          <h1 id="h-open">Read an automation like its owner would</h1>
+          <p class="lead">This is what a builder has when they hand over an automation made with n8n. Imagine it's yours now, and it just stopped. What do you do?</p>
+        </div>
+        <div class="card file">
+          <fieldset>
+            <legend>Workflow file</legend>
+            <div class="picks" id="picks"></div>
+          </fieldset>
+          <label class="sr" for="raw">Text of the workflow file</label>
+          <textarea id="raw" rows="17" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="raw-note problem"></textarea>
+          <p class="hint" id="raw-note"></p>
+        </div>
+        <div class="turn">
+          <div class="blank" aria-hidden="true">
+            <p>When something goes wrong</p><i></i><i></i>
+            <p>Accounts and who owns them</p><i></i><i></i>
+            <p>What it does</p><i></i><i></i><i></i>
+          </div>
+          <button type="button" class="main" id="make">Make it readable</button>
+          <p class="problem" id="problem" role="alert"></p>
+        </div>
+      </section>
+
+      <div id="result" hidden>
+        <div class="bar">
+          <p id="found" role="status"></p>
+          <button type="button" class="link" id="again">Back to the file</button>
+        </div>
+        <div class="desk">
+          <div class="sheets">
+            <!-- page -->
+          </div>
+          <aside class="rail" aria-label="Try the page, then copy it">
+            <section class="card sunday" aria-labelledby="h-sunday">
+              <h2 id="h-sunday">It stopped on Sunday</h2>
+              <p id="story"></p>
+              <div id="questions"></div>
+              <p class="tally" id="tally" role="status"></p>
+              <button type="button" class="link" id="invent">Fill the empty lines with invented names</button>
+            </section>
+            <section class="card" aria-labelledby="h-take">
+              <h2 id="h-take">Take it with you</h2>
+              <label class="tick"><input type="checkbox" id="checked" /><span>I have read every line and it is right. Take the "first draft" note off.</span></label>
+              <button type="button" class="main" id="copy-text">Copy as text</button>
+              <button type="button" class="plain" id="copy-markdown">Copy as Markdown</button>
+              <div class="hint" id="copied" role="status"></div>
+              <p class="hint">Nothing is saved here, so copy the page before you leave. The full tool also opens files, prints the page, lists what to set up in another n8n and saves a cleaned copy of the file.</p>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <p>It writes with fixed rules, not AI, so the same file always gives the same page. <span id="made"></span> Not affiliated with n8n.</p>
+      <p>
+        Made by <a href="https://rehanurrashid.com" target="_blank" rel="noopener">Rehan Ur Rashid</a>.
+        <a href="https://github.com/rehan-decodes/automation-handover-pack" target="_blank" rel="noopener">Code on GitHub</a>.
+      </p>
+    </footer>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

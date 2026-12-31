@@ -50,7 +50,7 @@ Starts when someone submits its form.
 1. **Connect the accounts.** The file holds their names, not the sign-ins. In the new n8n, sign in to each one and choose it in these steps: Bakery Google in "Save lead".
 2. **Choose an account.** "Tell Sara" needs an account, and the file names none.
 3. **Pass on the new web address.** "Contact form" gets a new web address in the new n8n. Give it to every system, form or person that used the old one.
-4. **Switch it on.** An imported workflow is off. Run it once by hand, then press Publish (older versions have an Active switch).
+4. **Switch it on.** An imported workflow is off. A run by hand does the real work, so test it with your own address and test data first. Switch the old copy off, then press Publish (older versions have an Active switch).
 
 This list only covers what the file shows. Open each step once as well: a step can still point at a spreadsheet, folder or channel in the old account.
 `);

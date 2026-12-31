@@ -19,6 +19,8 @@ To add a case:
 
 Only `src/pick.ts` may read values from a step. Everything after it sees names and a few known settings, and that's what keeps your client's data off the page.
 
+`npm run artifact` puts a smaller version into one file, `dist-artifact/index.html`, for a Claude artifact. Its source is in `artifact/`, and the browser tests run on that file too.
+
 For a new n8n version, run `npm run defaults -- 3.7.8 2.50.22 1.123.113` with the new number first, then the tests.
 
 A change that adds a score, an upload or AI text won't be merged.

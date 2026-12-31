@@ -14,8 +14,9 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "vite build && playwright test",
+    "test:e2e": "vite build && npm run artifact && playwright test",
     "defaults": "node scripts/make-defaults.mjs",
+    "artifact": "node scripts/artifact.ts",
     "media": "vite build && node scripts/media.ts"
   },
   "devDependencies": {

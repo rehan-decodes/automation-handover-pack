@@ -16,5 +16,5 @@
     "resolveJsonModule": true,
     "types": ["node", "vite/client"]
   },
-  "include": ["src", "cli", "tests", "e2e", "scripts", "*.ts"]
+  "include": ["src", "cli", "artifact", "tests", "e2e", "scripts", "*.ts"]
 }

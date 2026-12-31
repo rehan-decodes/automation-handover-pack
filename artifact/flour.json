@@ -1,0 +1,26 @@
+{
+  "name": "Evening flour check",
+  "nodes": [
+    { "id": "1", "name": "Every evening", "type": "n8n-nodes-base.scheduleTrigger", "typeVersion": 1.2, "position": [0, 0],
+      "parameters": { "rule": { "interval": [{ "field": "days", "triggerAtHour": 18 }] } } },
+    { "id": "2", "name": "Count the flour", "type": "n8n-nodes-base.httpRequest", "typeVersion": 4.2, "position": [220, 0],
+      "parameters": { "url": "https://stock.example/api/items?shelf=flour", "authentication": "genericCredentialType", "genericAuthType": "httpHeaderAuth", "options": {} },
+      "credentials": { "httpHeaderAuth": { "id": "f1", "name": "Bakery stock system" } } },
+    { "id": "3", "name": "Less than ten bags?", "type": "n8n-nodes-base.if", "typeVersion": 2.2, "position": [440, 0],
+      "parameters": { "conditions": { "options": { "version": 2 }, "combinator": "and", "conditions": [{ "leftValue": "={{ $json.bags }}", "rightValue": 10, "operator": { "type": "number", "operation": "lt" } }] } } },
+    { "id": "4", "name": "Order at the mill", "type": "n8n-nodes-base.emailSend", "typeVersion": 2.1, "position": [660, -100],
+      "parameters": { "fromEmail": "orders@bakery.example", "toEmail": "mill@mill.example", "subject": "=Flour for {{ $now.plus(1, 'day').toFormat('dd LLL') }}", "emailFormat": "text", "text": "Ten bags, please." },
+      "credentials": { "smtp": { "id": "f2", "name": "Bakery mail server" } }, "onError": "continueRegularOutput" },
+    { "id": "5", "name": "Write it down", "type": "n8n-nodes-base.googleSheets", "typeVersion": 4.7, "position": [880, -100],
+      "parameters": { "operation": "append" },
+      "credentials": { "googleSheetsOAuth2Api": { "id": "f3", "name": "Bakery Google" } } }
+  ],
+  "connections": {
+    "Every evening": { "main": [[{ "node": "Count the flour", "type": "main", "index": 0 }]] },
+    "Count the flour": { "main": [[{ "node": "Less than ten bags?", "type": "main", "index": 0 }]] },
+    "Less than ten bags?": { "main": [[{ "node": "Order at the mill", "type": "main", "index": 0 }], []] },
+    "Order at the mill": { "main": [[{ "node": "Write it down", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" },
+  "active": true
+}

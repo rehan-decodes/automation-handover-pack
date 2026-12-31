@@ -2,52 +2,20 @@ import './style.css';
 import './print.css';
 import example from './data/example.json' with { type: 'json' };
 import { clean, PROMISE } from './clean.ts';
+import { $, el } from './dom.ts';
 import { markdown } from './markdown.ts';
 import type { Filled } from './markdown.ts';
-import { DRAFT, HELP, MADE_WITH, NO_NOTES, pack, SETUP_END } from './pack.ts';
+import { DRAFT, MADE_WITH, pack, SETUP_END } from './pack.ts';
 import type { Pack } from './pack.ts';
+import { drawPage } from './page.ts';
 import { pick } from './pick.ts';
 import { LIMIT, read } from './read.ts';
 import type { RawWorkflow } from './read.ts';
 import { quote } from './text.ts';
 
-const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-
-/** Text only ever goes in as text, so nothing in a file can become part of the page. */
-function el<K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLElementTagNameMap[K]> & { cls?: string } = {}, ...children: (Node | string)[]): HTMLElementTagNameMap[K] {
-  const { cls, ...rest } = props;
-  const node = Object.assign(document.createElement(tag), rest);
-  if (cls) node.className = cls;
-  node.append(...children);
-  return node;
-}
-/** A name from the file. Keeps right-to-left names from turning the sentence around. */
-const named = (text: string) => el('bdi', {}, text);
-
-const FIELDS = {
-  title: { label: 'Name of this workflow', hint: 'Name of this workflow' },
-  contact: { label: 'Contact', hint: 'Name, and phone or email' },
-  owner: { label: 'Owner of this workflow', hint: 'Who decides about it' },
-  tested: { label: 'Last tested', hint: 'Date, and by whom' },
-  never: { label: 'It must never', hint: 'For example: email a customer twice' },
-} as const;
-type Field = keyof typeof FIELDS;
-
 let current: { pack: Pack; raw: RawWorkflow; file: string } | undefined;
 let filled: Filled = {};
 let kept = true;
-
-function box(label: string, hint: string, value: string, change: (value: string) => void): HTMLElement[] {
-  const text = el('span', { cls: 'typed' }, value);
-  const input = el('input', { type: 'text', placeholder: hint, value, autocomplete: 'off', dir: 'auto' });
-  input.setAttribute('aria-label', label);
-  input.addEventListener('input', () => {
-    text.textContent = input.value;
-    kept = false;
-    change(input.value);
-  });
-  return [input, text];
-}
 
 function show(raw: RawWorkflow, file: string): void {
   const made = pack(pick(raw));
@@ -64,42 +32,13 @@ function show(raw: RawWorkflow, file: string): void {
   ($('with-setup') as HTMLInputElement).checked = true;
   $('draft').hidden = false;
   $('setup-page').hidden = false;
-  for (const holder of document.querySelectorAll<HTMLElement>('[data-field]')) {
-    const field = holder.dataset.field as Field;
-    const { label, hint } = FIELDS[field];
-    const parts = box(label, hint, field === 'title' ? made.title : '', (value) => (filled[field] = value));
-    holder.replaceChildren(...(field === 'title' ? [] : [el('b', {}, `${label}:`)]), ...parts);
-  }
-  $('help').replaceChildren(...HELP.map((line) => el('li', {}, line)));
-  const notes = [...made.notes, ...(made.unchecked ? [made.unchecked] : [])];
-  $('notes').replaceChildren(...(notes.length ? notes : [NO_NOTES]).map((line) => el('li', {}, line)));
-  $('notes').classList.toggle('none', !notes.length);
-  $('accounts').replaceChildren(...accountRows(made));
-  $('starts').replaceChildren(...made.starts.map((line) => el('p', {}, line)));
-  $('steps').replaceChildren(...made.steps.map((step) => el('li', step.known ? {} : { cls: 'unknown' }, el('b', {}, '"', named(step.name), '"'), ` ${step.text}`)));
-  $('loose').textContent = made.loose ?? '';
+  drawPage(made, filled, () => (kept = false));
   $('setup').replaceChildren(...made.setup.map((item) => el('li', {}, el('b', {}, `${item.head}.`), ` ${item.text}`)));
   $('setup-end').textContent = SETUP_END;
   showClean(raw);
   for (const id of ['copied', 'cleaned', 'problem']) $(id).textContent = '';
   window.scrollTo({ top: 0 });
   $('page').focus({ preventScroll: true });
-}
-
-function accountRows(made: Pack): HTMLElement[] {
-  const out: HTMLElement[] = [];
-  if (made.accounts.length) {
-    const rows = made.accounts.map((row) => {
-      const owner = box(`Owner of ${row.name}`, 'Who owns it', '', (value) => (filled.owners![row.id] = value));
-      return el('tr', {}, el('td', {}, el('b', {}, named(row.name)), row.name.startsWith(row.app) ? '' : el('span', { cls: 'app' }, row.app)), el('td', {}, el('span', { cls: 'mini' }, 'Used by '), row.usedBy.join(', ')), el('td', { cls: 'fill' }, el('span', { cls: 'mini' }, 'Owner '), ...owner));
-    });
-    out.push(el('table', {}, el('thead', {}, el('tr', {}, ...['Account', 'Used by', 'Owner'].map((h) => el('th', { scope: 'col' }, h)))), el('tbody', {}, ...rows)));
-  } else if (!made.missing.length) out.push(el('p', {}, 'No accounts needed.'));
-  if (made.missing.length) {
-    out.push(el('p', { cls: 'gap' }, el('b', {}, 'No account chosen yet')));
-    out.push(el('ul', {}, ...made.missing.map((gap) => el('li', {}, '"', named(gap.step), `" needs one for ${gap.app}`))));
-  }
-  return out;
 }
 
 function showClean(raw: RawWorkflow): void {
