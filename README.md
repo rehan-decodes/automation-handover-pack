@@ -58,7 +58,7 @@ It writes the same Markdown as the "Copy as Markdown" button. To run the page it
 - n8n only, and the page is in English.
 - Steps from outside n8n get "uses" and a name.
 - It doesn't say how often a timer runs, or which spreadsheet or channel a step uses.
-- Step names and default choices come from n8n 3.7.8, with older steps from 2.50.22 and 1.123.113.
+- Step names and default choices come from n8n 3.8.5, with older steps from 2.50.22 and 1.123.113.
 
 ## Credits
 

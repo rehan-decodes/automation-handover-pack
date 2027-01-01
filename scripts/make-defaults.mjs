@@ -1,5 +1,5 @@
 // Reads names and default choices of every built-in step from the published n8n packages.
-// Usage: npm run defaults -- 3.7.8 2.50.22 1.123.113
+// Usage: npm run defaults -- 3.8.5 2.50.22 1.123.113
 // The first version wins. Older ones only add steps, or step versions, that the first one no longer has.
 // Only facts are kept (names, default values, which sign-in needs an account). No n8n code or help text is copied.
 import { execFileSync } from 'node:child_process';
@@ -9,7 +9,7 @@ import { join } from 'node:path';
 
 const releases = process.argv.slice(2);
 if (!releases.length || releases.some((r) => !/^\d+\.\d+\.\d+$/.test(r))) {
-  console.error('Give n8n versions, newest first, for example: npm run defaults -- 3.7.8 2.50.22 1.123.113');
+  console.error('Give n8n versions, newest first, for example: npm run defaults -- 3.8.5 2.50.22 1.123.113');
   process.exit(1);
 }
 
